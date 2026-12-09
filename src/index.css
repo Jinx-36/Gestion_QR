@@ -1,0 +1,47 @@
+/* Tailwind v4 entry point. Design tokens are declared with @theme so they are
+   exposed both as CSS variables and as Tailwind utility classes. */
+@import 'tailwindcss';
+
+@theme {
+  /* Typography replaces Tailwind's default stacks so `font-sans` and
+     `font-mono` always resolve to the fonts loaded in index.html. */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Albâtre palette — see DESIGN.md section 2.
+     Warm paper canvas, pure white cards, hairline warm borders and a single
+     Bordeaux/Grenat accent reserved for focus, links and active states. */
+  --color-canvas: #faf8f5;
+  --color-surface: #f3efea;
+  --color-line: #e7e2da;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-accent: #881337;
+  --color-accent-hover: #9f1239;
+  --color-accent-soft: #fff1f2;
+  --color-accent-soft-strong: #ffe4e6;
+}
+
+@layer base {
+  html {
+    /* Prevent iOS Safari from enlarging text in landscape orientation. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-canvas font-sans text-ink antialiased;
+  }
+
+  /* A single, consistent keyboard focus treatment across the application.
+     Bordeaux is the only saturated brand colour, so it doubles as the focus
+     ring and keeps every control legible on the warm canvas. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+}
